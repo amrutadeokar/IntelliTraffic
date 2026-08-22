@@ -1,0 +1,766 @@
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.simulation-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    background: rgba(15, 23, 42, 0.78);
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.simulation-modal {
+    width: min(1200px, 96vw);
+
+    height: min(850px, 94vh);
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.simulation-modal-header {
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 20px 26px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+
+.simulation-modal-header h2 {
+    margin: 0;
+
+    color: #1e3a8a;
+
+    font-size: 23px;
+
+    line-height: 1.2;
+}
+
+
+.simulation-modal-header p {
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+.simulation-counter {
+    min-width: 80px;
+
+    padding: 9px 15px;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    font-weight: 700;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.simulation-progress {
+    flex-shrink: 0;
+
+    width: 100%;
+
+    height: 5px;
+
+    background: #e5e7eb;
+
+    overflow: hidden;
+}
+
+
+.simulation-progress-fill {
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    transition:
+        width 0.3s ease;
+}
+
+
+/* =========================================================
+   MAP WRAPPER
+========================================================= */
+
+.simulation-map-wrapper {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin: 18px 22px;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    background: #dbeafe;
+
+    box-sizing: border-box;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   LEAFLET MAP
+========================================================= */
+
+.simulation-map {
+    position: absolute !important;
+
+    top: 0 !important;
+
+    left: 0 !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    z-index: 1 !important;
+
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   LEAFLET CONTAINER
+========================================================= */
+
+.simulation-map-wrapper
+.leaflet-container {
+
+    position: absolute !important;
+
+    top: 0 !important;
+
+    left: 0 !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background: #dbeafe !important;
+
+    z-index: 1 !important;
+
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   LEAFLET MAP PANE
+========================================================= */
+
+.simulation-map-wrapper
+.leaflet-map-pane {
+
+    z-index: 1 !important;
+}
+
+
+/* =========================================================
+   TILE PANE
+========================================================= */
+
+.simulation-map-wrapper
+.leaflet-tile-pane {
+
+    z-index: 1 !important;
+}
+
+
+/* =========================================================
+   TILE IMAGES
+========================================================= */
+
+.simulation-map-wrapper
+.leaflet-tile {
+
+    max-width: none !important;
+
+    max-height: none !important;
+}
+
+
+/* =========================================================
+   ROAD ROUTES
+========================================================= */
+
+.simulation-map-wrapper
+.leaflet-overlay-pane {
+
+    z-index: 400 !important;
+}
+
+
+/* =========================================================
+   MARKERS
+========================================================= */
+
+.simulation-map-wrapper
+.leaflet-marker-pane {
+
+    z-index: 600 !important;
+}
+
+
+/* =========================================================
+   VEHICLE ICON
+========================================================= */
+
+.traffic-vehicle-icon {
+
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+}
+
+
+/* =========================================================
+   MAP STATUS
+========================================================= */
+
+.simulation-map-status {
+
+    position: absolute !important;
+
+    left: 15px !important;
+
+    right: 15px !important;
+
+    bottom: 15px !important;
+
+    top: auto !important;
+
+    width: auto !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    max-height: none !important;
+
+    z-index: 2000 !important;
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    gap: 15px;
+
+    margin: 0 !important;
+
+    padding: 10px 14px !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 10px !important;
+
+    background:
+        rgba(255, 255, 255, 0.94) !important;
+
+    backdrop-filter: blur(7px);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.14);
+
+    font-size: 13px;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   STATUS LIVE
+========================================================= */
+
+.simulation-map-status span {
+
+    display: inline-block !important;
+
+    width: auto !important;
+
+    height: auto !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    color: #15803d !important;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   STATUS MESSAGE
+========================================================= */
+
+.simulation-map-status strong {
+
+    display: block !important;
+
+    width: auto !important;
+
+    height: auto !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    color: #334155 !important;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    background: transparent !important;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   LEAFLET CONTROLS
+========================================================= */
+
+.simulation-map-wrapper
+.leaflet-control-container {
+
+    position: relative;
+
+    z-index: 1100;
+}
+
+
+/* =========================================================
+   BOTTOM CARDS
+========================================================= */
+
+.simulation-bottom {
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 14px;
+
+    padding: 0 22px 18px;
+
+    box-sizing: border-box;
+}
+
+
+.simulation-info-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    box-sizing: border-box;
+}
+
+
+.simulation-info-card > span {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #eff6ff;
+
+    font-size: 19px;
+}
+
+
+.simulation-info-card strong {
+
+    display: block;
+
+    color: #1e293b;
+
+    font-size: 14px;
+}
+
+
+.simulation-info-card p {
+
+    margin: 3px 0 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   COMPLETE
+========================================================= */
+
+.simulation-complete {
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 0 22px 18px;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+
+    background: #ecfdf5;
+
+    border: 1px solid #bbf7d0;
+
+    box-sizing: border-box;
+}
+
+
+.simulation-complete > span {
+
+    font-size: 22px;
+}
+
+
+.simulation-complete strong {
+
+    color: #166534;
+}
+
+
+.simulation-complete p {
+
+    margin: 3px 0 0;
+
+    color: #15803d;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   LOADING MODAL
+========================================================= */
+
+.simulation-loading-modal {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.simulation-loading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    width: 100%;
+
+    height: 100%;
+
+    box-sizing: border-box;
+}
+
+
+.simulation-loading h2 {
+
+    margin: 20px 0 5px;
+
+    color: #1e3a8a;
+}
+
+
+.simulation-loading p {
+
+    margin: 0;
+
+    color: #64748b;
+}
+
+
+/* =========================================================
+   SPINNER
+========================================================= */
+
+.simulation-spinner {
+
+    width: 50px;
+
+    height: 50px;
+
+    border: 5px solid #dbeafe;
+
+    border-top-color: #2563eb;
+
+    border-radius: 50%;
+
+    animation:
+        simulationSpin
+        0.8s linear infinite;
+
+    box-sizing: border-box;
+}
+
+
+@keyframes simulationSpin {
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .simulation-overlay {
+
+        padding: 10px;
+
+    }
+
+
+    .simulation-modal {
+
+        width: 100%;
+
+        height: 96vh;
+
+    }
+
+
+    .simulation-bottom {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .simulation-map-status {
+
+        flex-direction:
+            column !important;
+
+        align-items:
+            flex-start !important;
+
+        justify-content:
+            flex-start !important;
+
+        gap: 4px;
+
+    }
+
+
+    .simulation-map-status strong {
+
+        max-width: 100%;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .simulation-modal-header {
+
+        padding: 15px;
+
+    }
+
+
+    .simulation-modal-header h2 {
+
+        font-size: 18px;
+
+    }
+
+
+    .simulation-modal-header p {
+
+        font-size: 12px;
+
+    }
+
+
+    .simulation-counter {
+
+        min-width: 65px;
+
+        padding: 7px 10px;
+
+        font-size: 12px;
+
+    }
+
+
+    .simulation-map-wrapper {
+
+        margin: 12px;
+
+    }
+
+
+    .simulation-bottom {
+
+        padding:
+            0
+            12px
+            12px;
+
+    }
+
+
+    .simulation-complete {
+
+        margin:
+            0
+            12px
+            12px;
+
+    }
+
+}

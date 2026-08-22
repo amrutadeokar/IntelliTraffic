@@ -1,0 +1,560 @@
+/* =========================
+   PAGE
+========================= */
+
+.activities-page {
+  min-height: 100vh;
+
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  color: #253351;
+  background-color: #f5f7fb;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.activities-page .nav-bar {
+  width: 100%;
+  box-sizing: border-box;
+
+  background-color: #253351;
+
+  padding: 15px 30px;
+
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-weight: bold;
+
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  border-radius: 0;
+}
+
+.activities-page .nav-bar h1 {
+  margin: 0;
+
+  font-size: 24px;
+
+  cursor: pointer;
+}
+
+.activities-page .nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.activities-page .nav-links span {
+  margin-left: 25px;
+
+  cursor: pointer;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: color 0.3s;
+}
+
+.activities-page .nav-links span:hover {
+  color: #0d6efd;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.activities-page .hero-section {
+  text-align: center;
+
+  padding: 65px 20px 55px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eef4ff 0%,
+      #f5f7fb 55%,
+      #e8f0ff 100%
+    );
+
+  border-radius: 0 0 25px 25px;
+}
+
+.activities-page .hero-label {
+  display: inline-block;
+
+  color: #0d6efd;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1.6px;
+
+  margin-bottom: 12px;
+}
+
+.activities-page .hero-section h2 {
+  margin: 0 0 15px;
+
+  font-size: 36px;
+  line-height: 1.2;
+
+  color: #253351;
+
+  font-weight: 700;
+}
+
+.activities-page .hero-section h2 span {
+  color: #0d6efd;
+}
+
+.activities-page .hero-section p {
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  color: #667085;
+
+  font-size: 15px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================
+   COMMON SECTION HEADING
+========================= */
+
+.activities-page .section-heading {
+  max-width: 700px;
+
+  margin: 0 auto 40px;
+
+  text-align: center;
+}
+
+.activities-page .section-heading > span {
+  color: #0d6efd;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.6px;
+}
+
+.activities-page .section-heading h3 {
+  margin: 8px 0 12px;
+
+  color: #253351;
+
+  font-size: 28px;
+
+  line-height: 1.3;
+}
+
+.activities-page .section-heading p {
+  max-width: 620px;
+
+  margin: 0 auto;
+
+  color: #667085;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================
+   ACTIVITIES SECTION
+========================= */
+
+.activities-page .activities-section {
+  padding: 65px 25px;
+
+  text-align: center;
+
+  background-color: white;
+}
+
+
+/* =========================
+   ACTIVITY GRID
+========================= */
+
+.activities-page .activities-grid {
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+}
+
+
+/* =========================
+   ACTIVITY CARD
+========================= */
+
+.activities-page .activity-card {
+  background-color: #f8faff;
+
+  padding: 25px 22px;
+
+  border-radius: 14px;
+
+  border: 1px solid #e3e8f1;
+
+  text-align: left;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.activities-page .activity-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #cbdafa;
+
+  box-shadow:
+    0 10px 25px rgba(37, 51, 81, 0.08);
+}
+
+
+/* Icon */
+
+.activities-page .activity-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background-color: #e7f0ff;
+
+  border-radius: 12px;
+
+  font-size: 23px;
+
+  margin-bottom: 15px;
+}
+
+
+/* Card heading */
+
+.activities-page .activity-card h4 {
+  margin: 0 0 9px;
+
+  color: #253351;
+
+  font-size: 16px;
+}
+
+
+/* Card text */
+
+.activities-page .activity-card p {
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================
+   PROCESS SECTION
+========================= */
+
+.activities-page .process-section {
+  padding: 65px 25px;
+
+  background-color: #f5f7fb;
+}
+
+
+/* =========================
+   PROCESS FLOW
+========================= */
+
+.activities-page .process-flow {
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: center;
+}
+
+
+/* Process item */
+
+.activities-page .process-item {
+  flex: 1;
+
+  max-width: 220px;
+
+  text-align: center;
+}
+
+.activities-page .process-number {
+  width: 45px;
+  height: 45px;
+
+  margin: 0 auto 13px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background-color: #0d6efd;
+
+  color: white;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.activities-page .process-item h4 {
+  margin: 0 0 7px;
+
+  font-size: 15px;
+
+  color: #253351;
+}
+
+.activities-page .process-item p {
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+
+/* Line */
+
+.activities-page .process-line {
+  width: 70px;
+
+  height: 2px;
+
+  margin-top: 22px;
+
+  background-color: #d5deed;
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.activities-page .cta-section {
+  padding: 65px 20px;
+
+  text-align: center;
+
+  background-color: white;
+}
+
+.activities-page .cta-section h3 {
+  margin: 0 0 10px;
+
+  color: #253351;
+
+  font-size: 25px;
+}
+
+.activities-page .cta-section p {
+  max-width: 600px;
+
+  margin: 0 auto 25px;
+
+  color: #667085;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+.activities-page .cta-section button {
+  padding: 11px 25px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background-color: #0d6efd;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.activities-page .cta-section button:hover {
+  background-color: #084db8;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.activities-page .footer {
+  background-color: #253351;
+
+  color: #d5dbea;
+
+  text-align: center;
+
+  padding: 18px 20px;
+
+  margin: 0;
+}
+
+.activities-page .footer p {
+  margin: 0;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+  .activities-page .activities-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 750px;
+  }
+
+  .activities-page .process-line {
+    width: 35px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .activities-page .nav-bar {
+    padding: 14px 20px;
+  }
+
+  .activities-page .nav-bar h1 {
+    font-size: 21px;
+  }
+
+  .activities-page .nav-links span {
+    margin-left: 14px;
+    font-size: 12px;
+  }
+
+
+  .activities-page .hero-section {
+    padding: 50px 20px 45px;
+  }
+
+  .activities-page .hero-section h2 {
+    font-size: 29px;
+  }
+
+
+  .activities-page .activities-section,
+  .activities-page .process-section {
+    padding: 50px 20px;
+  }
+
+
+  .activities-page .activities-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 500px;
+  }
+
+
+  .activities-page .process-flow {
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 20px;
+  }
+
+
+  .activities-page .process-item {
+    max-width: 300px;
+  }
+
+
+  .activities-page .process-line {
+    width: 2px;
+
+    height: 30px;
+
+    margin: 0;
+  }
+}
+
+
+@media (max-width: 500px) {
+
+  .activities-page .nav-bar {
+    padding: 13px 15px;
+  }
+
+  .activities-page .nav-links span {
+    margin-left: 9px;
+    font-size: 11px;
+  }
+
+  .activities-page .hero-section h2 {
+    font-size: 25px;
+  }
+
+  .activities-page .section-heading h3 {
+    font-size: 24px;
+  }
+}
