@@ -271,3 +271,4 @@ The vehicle movement is visualized within the simulation environment.
                        │ Congestion Location │
                        │ & Response Timeline │
                        └─────────────────────┘
+---
