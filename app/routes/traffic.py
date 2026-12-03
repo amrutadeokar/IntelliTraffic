@@ -16,8 +16,6 @@ load_dotenv()
 
 GEOAPIFY_API_KEY = os.getenv("GEOAPIFY_API_KEY")
 
-print("Geoapify API Key:", os.getenv("GEOAPIFY_API_KEY"))
-
 router = APIRouter()
 
 # ===================================================

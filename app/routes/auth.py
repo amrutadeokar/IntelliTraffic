@@ -1,3 +1,4 @@
+import os
 from fastapi import APIRouter, HTTPException, Depends, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from passlib.context import CryptContext
@@ -9,7 +10,7 @@ from app.models import UserRegister
 router = APIRouter(tags=["Authentication"])
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-SECRET_KEY = "your_super_secret_key_here"
+SECRET_KEY = os.getenv("SECRET_KEY", "local-development-secret")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
@@ -50,22 +51,13 @@ def register_user(user: UserRegister):
 
 @router.post("/login")
 def login_user(form_data: OAuth2PasswordRequestForm = Depends()):
-
-    print("\n========== LOGIN ==========")
-    print("Email:", form_data.username)
-
     user = users_collection.find_one({"email": form_data.username})
-
-    print("User from DB:", user)
 
     if not user:
         print("User NOT found")
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
     valid = pwd_context.verify(form_data.password, user["password"])
-
-    print("Password valid:", valid)
-    print("Role:", user.get("role"))
 
     if not valid:
         raise HTTPException(status_code=401, detail="Invalid credentials")

@@ -18,7 +18,7 @@ router = APIRouter()
 UPLOAD_FOLDER = "images"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-SECRET_KEY = "your_super_secret_key_here"
+SECRET_KEY = os.getenv("SECRET_KEY", "local-development-secret")
 ALGORITHM = "HS256"
 
 
@@ -43,12 +43,15 @@ async def create_complaint(
     department = final_predict_department(description)
     predicted_priority = predict_priority_safe(description, department)
 
-    ext = image.filename.split(".")[-1]
-    filename = f"{uuid.uuid4().hex}.{ext}"
-    path = os.path.join(UPLOAD_FOLDER, filename)
+    filename = None
 
-    with open(path, "wb") as f:
-        f.write(await image.read())
+    if image and image.filename:
+        ext = image.filename.split(".")[-1]
+        filename = f"{uuid.uuid4().hex}.{ext}"
+        path = os.path.join(UPLOAD_FOLDER, filename)
+
+        with open(path, "wb") as f:
+            f.write(await image.read())
 
     complaints_collection.insert_one({
         "department": department,

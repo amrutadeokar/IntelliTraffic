@@ -2,7 +2,6 @@
 import sys
 import os
 import joblib
-from transformers import pipeline
 
 # from app.utils.language import detect_language, to_english, to_user_language
 
@@ -146,20 +145,20 @@ def root():
     return {"message": "Welcome to AI CityServe API"}
 
 # Load Hugging Face sentiment analysis pipeline
-sentiment_model = pipeline("sentiment-analysis", model="distilbert-base-uncased-finetuned-sst-2-english")
+# sentiment_model = pipeline("sentiment-analysis", model="distilbert-base-uncased-finetuned-sst-2-english")
 
-def get_sentiment(comment: str) -> str:
-    """
-    Returns sentiment label for a given comment.
-    Uses Hugging Face DistilBERT sentiment analysis.
-    """
-    if not comment or comment.strip() == "":
-        return "Neutral"
+# def get_sentiment(comment: str) -> str:
+#     """
+#     Returns sentiment label for a given comment.
+#     Uses Hugging Face DistilBERT sentiment analysis.
+#     """
+#     if not comment or comment.strip() == "":
+#         return "Neutral"
     
-    result = sentiment_model(comment[:512])[0]  # truncate to 512 tokens for safety
-    label = result["label"]  # 'POSITIVE' or 'NEGATIVE'
-    # Map to your dashboard format
-    return "Positive" if label == "POSITIVE" else "Negative"
+#     result = sentiment_model(comment[:512])[0]  # truncate to 512 tokens for safety
+#     label = result["label"]  # 'POSITIVE' or 'NEGATIVE'
+#     # Map to your dashboard format
+#     return "Positive" if label == "POSITIVE" else "Negative"
 
 
 # def multilingual_predict(description: str):
