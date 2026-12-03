@@ -4,6 +4,10 @@ import axios from "axios";
 import "./LoginForm.css";
 
 function LoginForm() {
+  const API_URL =
+    process.env.NODE_ENV === "development"
+      ? "http://127.0.0.1:8000"
+      : "/api";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [roleSelection, setRoleSelection] = useState("");
@@ -24,7 +28,7 @@ function LoginForm() {
       params.append("password", password);
 
       const response = await axios.post(
-        "/api/auth/login",
+          `${API_URL}/auth/login`,
         params,
         { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
       );
