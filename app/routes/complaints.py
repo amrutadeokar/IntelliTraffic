@@ -15,7 +15,7 @@ from app.main import predict_priority_safe, final_predict_department
 
 router = APIRouter()
 
-UPLOAD_FOLDER = "images"
+UPLOAD_FOLDER = "/tmp/images" if os.getenv("VERCEL") == "1" else "images"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 SECRET_KEY = os.getenv("SECRET_KEY", "local-development-secret")
