@@ -196,7 +196,7 @@ def get_route_time(start_lat, start_lon, end_lat, end_lon):
 
         print("Routing Error:", e)
 
-        return None, None
+        return None, None, []
 
 # ===================================================
 # Detect Traffic Congestion
@@ -274,12 +274,26 @@ def detect_traffic():
         police_distance = station["distance"]
         police_address = station["address"]
 
-        road_distance, response_time, route = get_route_time(
-            station["latitude"],
-            station["longitude"],
-            lat,
-            lon
-        )
+        # road_distance, response_time, route = get_route_time(
+        #     station["latitude"],
+        #     station["longitude"],
+        #     lat,
+        #     lon
+        # )
+
+        if station.get("latitude") is not None and station.get("longitude") is not None:
+            road_distance, route_time, route = get_route_time(
+               station["latitude"],
+               station["longitude"],
+               lat,
+               lon
+            )
+
+            if route_time is not None:
+                response_time = route_time
+        else:
+            road_distance = None
+            route = []
 
         officers = [
            "Officer Patil",
