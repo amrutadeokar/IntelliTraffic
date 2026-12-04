@@ -1571,6 +1571,11 @@ function PoliceDashboard() {
 
     const navigate = useNavigate();
 
+    const API_URL =
+        process.env.NODE_ENV === "development"
+            ? "http://127.0.0.1:8000"
+            : "/api";
+
     const [traffic, setTraffic] = useState(null);
 
     const [alertMessage, setAlertMessage] = useState(
@@ -1615,11 +1620,11 @@ function PoliceDashboard() {
         try {
 
             const trafficRes = await axios.get(
-                "http://127.0.0.1:8000/traffic/detect"
+                `${API_URL}/traffic/detect`
             );
 
             const usersRes = await axios.get(
-                "http://127.0.0.1:8000/traffic/active-users"
+                `${API_URL}/traffic/active-users`
             );
 
             setTraffic({
