@@ -1,11 +1,10 @@
 
-
+import os
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException, WebSocket
 from app.routes.auth import get_current_user
 from app.database import complaints_collection
 from bson import ObjectId
-import os
-import uuid
+
 from jose import jwt, JWTError
 from datetime import datetime   # ✅ NEW IMPORT ADDED
 from typing import Optional
@@ -15,8 +14,7 @@ from app.main import predict_priority_safe, final_predict_department
 
 router = APIRouter()
 
-UPLOAD_FOLDER = "/tmp/images" if os.getenv("VERCEL") == "1" else "images"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
 
 SECRET_KEY = os.getenv("SECRET_KEY", "local-development-secret")
 ALGORITHM = "HS256"
@@ -44,14 +42,6 @@ async def create_complaint(
     predicted_priority = predict_priority_safe(description, department)
 
     filename = None
-
-    if image and image.filename:
-        ext = image.filename.split(".")[-1]
-        filename = f"{uuid.uuid4().hex}.{ext}"
-        path = os.path.join(UPLOAD_FOLDER, filename)
-
-        with open(path, "wb") as f:
-            f.write(await image.read())
 
     complaints_collection.insert_one({
         "department": department,

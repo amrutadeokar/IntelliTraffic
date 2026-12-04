@@ -113,7 +113,7 @@ def final_predict_department(description: str) -> str:
 # -----------------------------
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+
 
 from app.routes import auth, complaints, feedback
 from app.routes import traffic, police, simulation
@@ -128,16 +128,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# UPLOAD_DIR = os.path.join(PROJECT_ROOT, "images")
-# os.makedirs(UPLOAD_DIR, exist_ok=True)
-# app.mount("/images", StaticFiles(directory=UPLOAD_DIR), name="images")
-if os.getenv("VERCEL") == "1":
-    UPLOAD_DIR = "/tmp/images"
-else:
-    UPLOAD_DIR = os.path.join(PROJECT_ROOT, "images")
-
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-app.mount("/images", StaticFiles(directory=UPLOAD_DIR), name="images")
 
 app.include_router(auth.router, prefix="/auth")
 app.include_router(complaints.router, prefix="/complaints")
