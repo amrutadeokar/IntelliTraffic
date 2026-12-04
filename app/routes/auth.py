@@ -51,23 +51,42 @@ def register_user(user: UserRegister):
 
 @router.post("/login")
 def login_user(form_data: OAuth2PasswordRequestForm = Depends()):
-    user = users_collection.find_one({"email": form_data.username})
+
+    email = form_data.username.strip().lower()
+
+    print("LOGIN EMAIL:", repr(email))
+
+    user = users_collection.find_one({"email": email})
 
     if not user:
-        print("User NOT found")
-        raise HTTPException(status_code=401, detail="Invalid credentials")
+        print("USER NOT FOUND")
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials"
+        )
 
-    valid = pwd_context.verify(form_data.password, user["password"])
+    valid = pwd_context.verify(
+        form_data.password,
+        user["password"]
+    )
+
+    print("USER FOUND:", True)
+    print("PASSWORD VALID:", valid)
 
     if not valid:
-        raise HTTPException(status_code=401, detail="Invalid credentials")
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials"
+        )
 
     token = create_access_token({"sub": user["email"]})
+
+    print("LOGIN SUCCESS")
 
     return {
         "access_token": token,
         "token_type": "bearer",
-        "role": user.get("role"),
+        "role": user.get("role", "user"),
         "department": user.get("department")
     }
 

@@ -128,7 +128,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-UPLOAD_DIR = os.path.join(PROJECT_ROOT, "images")
+# UPLOAD_DIR = os.path.join(PROJECT_ROOT, "images")
+# os.makedirs(UPLOAD_DIR, exist_ok=True)
+# app.mount("/images", StaticFiles(directory=UPLOAD_DIR), name="images")
+if os.getenv("VERCEL") == "1":
+    UPLOAD_DIR = "/tmp/images"
+else:
+    UPLOAD_DIR = os.path.join(PROJECT_ROOT, "images")
+
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 app.mount("/images", StaticFiles(directory=UPLOAD_DIR), name="images")
 
