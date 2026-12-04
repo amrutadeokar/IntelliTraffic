@@ -447,6 +447,11 @@ import TrafficSimulation from "./TrafficSimulation";
 function Dashboard() {
   const navigate = useNavigate();
 
+  const API_URL =
+  process.env.NODE_ENV === "development"
+    ? "http://127.0.0.1:8000"
+    : "/api";
+
   const [showChat, setShowChat] = useState(false);
 
   // =========================
@@ -614,7 +619,7 @@ function Dashboard() {
   ) => {
     try {
       await axios.post(
-        "http://127.0.0.1:8000/traffic/update-location",
+        `${API_URL}/traffic/update-location`,
         {
           latitude: lat,
           longitude: lon,
@@ -641,7 +646,7 @@ function Dashboard() {
   const fetchTraffic = async () => {
     try {
       const res = await axios.get(
-        "http://127.0.0.1:8000/traffic/detect"
+        `${API_URL}/traffic/detect`
       );
 
       setTrafficDetected(
@@ -686,7 +691,7 @@ function Dashboard() {
          */
 
         await axios.get(
-            "http://127.0.0.1:8000/traffic/simulate"
+            `${API_URL}/traffic/simulate`
         );
 
 
