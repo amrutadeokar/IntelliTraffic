@@ -120,6 +120,18 @@ from app.routes import traffic, police, simulation
 
 app = FastAPI(title="AI CityServe")
 
+@app.middleware("http")
+async def remove_api_prefix(request, call_next):
+    path = request.scope["path"]
+
+    if path.startswith("/api/"):
+        request.scope["path"] = path[4:]
+    elif path == "/api":
+        request.scope["path"] = "/"
+
+    response = await call_next(request)
+    return response
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
