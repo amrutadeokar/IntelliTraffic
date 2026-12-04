@@ -6,10 +6,22 @@
       "framework": "create-react-app"
     },
     "backend": {
-      "root": ".",
-      "framework": "fastapi",
-      "entrypoint": "api.index:app"
+  "root": ".",
+  "framework": "fastapi",
+  "entrypoint": "api.index:app",
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "transforms": [
+        {
+          "type": "request.path",
+          "op": "set",
+          "args": "/$1"
+        }
+      ]
     }
+  ]
+}
   },
   "rewrites": [
     {
